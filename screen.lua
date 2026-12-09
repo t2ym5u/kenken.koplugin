@@ -376,6 +376,14 @@ function KenKenScreen:_updateUndoButton()
     self.undo_button:enableDisable(self.board:canUndo())
 end
 
+-- Records (game-common's puzzle_stats.lua): nil until the player solves the
+-- puzzle; a hint or the solution shown keeps it out of the records. While the
+-- solution is shown the grid reads as solved: that is not the player's.
+function KenKenScreen:solveRecord()
+    if self.board:isShowingSolution() or not self.board:isSolved() then return nil end
+    return { size = T("%1×%1", self.board.n), level = self.plugin:getSetting("difficulty", "medium") }
+end
+
 -- A shown solution can be hidden again, so it does not end the round.
 function KenKenScreen:isRoundOver()
     return self.board:isSolved() and not self.board:isShowingSolution()
